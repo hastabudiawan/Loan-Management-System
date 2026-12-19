@@ -1,0 +1,17 @@
+# Rahasia lokal
+.env
+
+# Build
+target/
+build/
+dist/
+node_modules/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Lainnya
+.DS_Store
+*.log
