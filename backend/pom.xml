@@ -18,7 +18,7 @@
   <description>Loan Management System - backend</description>
 
   <properties>
-    <java.version>25</java.version>
+    <java.version>21</java.version>
     <archunit.version>1.4.2</archunit.version>
   </properties>
 
