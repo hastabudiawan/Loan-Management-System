@@ -1,0 +1,47 @@
+{
+  "realm": "lms",
+  "displayName": "Loan Management System",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Administrator sistem dan pengelola pengguna" },
+      { "name": "ANALYST", "description": "Analis kredit: verifikasi dan scoring" },
+      { "name": "APPROVER", "description": "Pemutus kredit: supervisor atau komite" },
+      { "name": "FINANCE", "description": "Pencairan, pembayaran, dan pelaporan" },
+      { "name": "COLLECTOR", "description": "Penagihan dan penanganan tunggakan" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "lms-web",
+      "name": "LMS Web Back-office",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "lms-dev-cli",
+      "name": "LMS Dev CLI (hanya untuk pengujian lokal)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true
+    }
+  ]
+}
