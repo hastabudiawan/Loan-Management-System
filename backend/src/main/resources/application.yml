@@ -27,6 +27,11 @@ spring:
 server:
   port: 8080
 
+lms:
+  security:
+    data-key: ${LMS_DATA_KEY}
+    hash-key: ${LMS_HASH_KEY}
+
 management:
   endpoints:
     web:

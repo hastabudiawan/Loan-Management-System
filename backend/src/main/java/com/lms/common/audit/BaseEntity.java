@@ -1,5 +1,7 @@
 package com.lms.common.audit;
 
+import com.lms.common.error.BusinessException;
+import com.lms.common.error.CommonErrorCode;
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.GeneratedValue;
@@ -15,6 +17,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
@@ -65,6 +68,20 @@ public abstract class BaseEntity {
 
     public String getUpdatedBy() {
         return updatedBy;
+    }
+
+    /**
+     * Memastikan klien memperbarui data berdasarkan versi terakhir yang dibacanya.
+     * Versi yang tidak cocok berarti ada perubahan lain di antara pembacaan dan pembaruan (galat 409).
+     */
+    public void requireVersion(Long expected) {
+        if (expected == null) {
+            throw new BusinessException(CommonErrorCode.BUSINESS_RULE_VIOLATION,
+                    "Field version wajib diisi saat memperbarui data");
+        }
+        if (!expected.equals(version)) {
+            throw new ObjectOptimisticLockingFailureException(getClass(), id);
+        }
     }
 
     @Override
