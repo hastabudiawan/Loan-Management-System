@@ -10,6 +10,7 @@ import com.lms.identity.domain.AppUserRepository;
 import java.util.Set;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -23,7 +24,7 @@ public class UserProvisioner {
         this.auditTrail = auditTrail;
     }
 
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public CurrentUser loadOrCreate(Jwt jwt, Set<LmsRole> roles) {
         AppUser user = users.findByKeycloakSubject(jwt.getSubject()).orElseGet(() -> create(jwt));
         if (!user.isActive()) {
